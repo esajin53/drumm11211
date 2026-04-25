@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrumFlow Studio · Overview</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar glass">
+      <div class="brand">DrumFlow Studio <small data-i18n="navOverview">Overview</small></div>
+      <div class="topbar-right">
+        <nav class="menu">
+          <a class="active" href="./index.html" data-i18n="navOverview">Overview</a>
+          <a href="./dashboard.html" data-i18n="navDashboard">Dashboard</a>
+          <a href="./studio.html" data-i18n="navStudio">Studio</a>
+          <a href="./pricing.html" data-i18n="navPricing">Pricing</a>
+        </nav>
+        <div class="lang-switch">
+          <button type="button" data-lang-btn="ko" data-i18n="langKo">KO</button>
+          <button type="button" data-lang-btn="en" data-i18n="langEn">EN</button>
+        </div>
+        <div class="auth-box">
+          <div id="authAvatar" class="auth-avatar" aria-hidden="true">
+            <img id="authAvatarImg" hidden>
+            <span id="authAvatarFallback">D</span>
+          </div>
+          <div class="auth-copy">
+            <span id="authUser" class="auth-user">로그인</span>
+            <span id="authMeta" class="auth-meta">결제를 위해 구글 로그인이 필요합니다</span>
+          </div>
+          <button id="authPhotoBtn" class="auth-btn secondary" type="button" style="display:none;">사진 변경</button>
+          <button id="googleSignInBtn" class="auth-btn primary" type="button">구글 로그인</button>
+          <button id="googleSignOutBtn" class="auth-btn signout" type="button" style="display:none;">로그아웃</button>
+          <input id="authPhotoInput" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero hero-grid glass reveal">
+      <div class="hero-copy">
+        <span class="eyebrow" id="heroEyebrow">Practice system for serious drummers</span>
+        <h1 id="heroTitle">Meet your practice partner</h1>
+        <p id="heroLead">Trim tracks, lock your tempo, and run focused sessions in one place.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="./studio.html" id="heroBtn">Open Studio</a>
+          <a class="btn secondary" href="./pricing.html" id="heroPricingBtn">View Pro Plan</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-profile-card">
+          <div class="hero-profile-top">
+            <div class="hero-profile-avatar" id="heroProfileAvatar">D</div>
+            <div>
+              <p class="panel-label" id="heroProfileLabel">Current account</p>
+              <h3 id="heroProfileName">Guest mode</h3>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <span class="panel-label" id="heroMetricOneLabel">Workflow</span>
+              <strong id="heroMetricOneValue">Local session</strong>
+            </div>
+            <div class="hero-metric">
+              <span class="panel-label" id="heroMetricTwoLabel">Plan</span>
+              <strong id="heroMetricTwoValue">Free</strong>
+            </div>
+          </div>
+          <p class="panel-copy" id="heroPanelCopy">Sign in with Google to keep your profile photo and unlock Stripe checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section glass reveal">
+      <h2 id="modulesTitle">Product Modules</h2>
+      <p class="sub" id="modulesSub">Each menu is split into its own page for cleaner navigation.</p>
+      <div class="feature-list">
+        <article class="card feature-card">
+          <span class="panel-label" id="featureTagOne">Start here</span>
+          <h3 id="featureTitleOne">Overview</h3>
+          <p id="featureCopyOne">Product intro and launch positioning.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="panel-label" id="featureTagTwo">Keep context</span>
+          <h3 id="featureTitleTwo">Dashboard</h3>
+          <p id="featureCopyTwo">Session metrics and quick state summary.</p>
+        </article>
+        <article class="card feature-card">
+          <span class="panel-label" id="featureTagThree">Do the work</span>
+          <h3 id="featureTitleThree">Studio</h3>
+          <p id="featureCopyThree">MP3 trimming, metronome, and timer tools.</p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer" id="pageFooter">DrumFlow Studio · Split-menu architecture</p>
+  </main>
+  <script src="./firebase-config.js"></script>
+  <script src="./assets/i18n.js"></script>
+  <script src="./assets/auth.js"></script>
+  <script>
+    const textMap = {
+      en: {
+        eyebrow: "Practice system for serious drummers",
+        title: "Meet your practice partner",
+        lead: "Trim tracks, lock your tempo, and run focused sessions in one place.",
+        openStudio: "Open Studio",
+        pricing: "View Pro Plan",
+        modulesTitle: "Product Modules",
+        modulesSub: "Each menu is split into its own page for cleaner navigation.",
+        pLabel: "Current account",
+        pName: "Guest mode",
+        pWorkflow: "Workflow",
+        pWorkflowValue: "Local session",
+        pPlan: "Plan",
+        pPlanValue: "Free",
+        pCopy: "Sign in with Google to keep your profile photo and unlock Stripe checkout.",
+        f1t: "Start here",
+        f1: "Overview",
+        f1d: "Product intro and launch positioning.",
+        f2t: "Keep context",
+        f2: "Dashboard",
+        f2d: "Session metrics and quick state summary.",
+        f3t: "Do the work",
+        f3: "Studio",
+        f3d: "MP3 trimming, metronome, and timer tools.",
+        footer: "DrumFlow Studio · Split-menu architecture"
+      },
+      ko: {
+        eyebrow: "진짜 연습을 위한 드러머용 워크플로",
+        title: "당신의 연습 파트너",
+        lead: "트랙 자르기, 템포 고정, 집중 세션까지 한 곳에서 진행합니다.",
+        openStudio: "스튜디오 열기",
+        pricing: "프로 플랜 보기",
+        modulesTitle: "제품 모듈",
+        modulesSub: "메뉴를 페이지별로 분리해 탐색을 더 깔끔하게 만들었습니다.",
+        pLabel: "현재 계정",
+        pName: "게스트 모드",
+        pWorkflow: "워크플로",
+        pWorkflowValue: "로컬 세션",
+        pPlan: "플랜",
+        pPlanValue: "무료",
+        pCopy: "구글 로그인 후 프로필 사진을 유지하고 Stripe 결제를 진행할 수 있습니다.",
+        f1t: "시작",
+        f1: "개요",
+        f1d: "제품 소개와 런칭 포지셔닝",
+        f2t: "상태 확인",
+        f2: "대시보드",
+        f2d: "세션 지표 및 상태 요약",
+        f3t: "실행",
+        f3: "스튜디오",
+        f3d: "MP3 자르기, 메트로놈, 타이머",
+        footer: "DrumFlow Studio · 분리형 메뉴 구조"
+      }
+    };
+
+    function readAuthState() {
+      try {
+        return JSON.parse(localStorage.getItem("drumflow-auth-state") || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function readBillingState() {
+      try {
+        return JSON.parse(localStorage.getItem("drumflow-billing-state-v1") || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function updateHeroProfile() {
+      const lang = window.DrumFlowI18n.getLang();
+      const t = textMap[lang] || textMap.en;
+      const auth = readAuthState();
+      const billing = readBillingState();
+      const avatar = document.getElementById("heroProfileAvatar");
+      const name = auth?.displayName || auth?.email || t.pName;
+      document.getElementById("heroProfileName").textContent = name;
+      document.getElementById("heroMetricOneValue").textContent = auth ? (lang === "ko" ? "Google 연결됨" : "Google linked") : t.pWorkflowValue;
+      document.getElementById("heroMetricTwoValue").textContent = billing?.status === "active" ? "Pro" : t.pPlanValue;
+      document.getElementById("heroPanelCopy").textContent = billing?.status === "active"
+        ? (lang === "ko" ? "결제 상태가 활성화되어 Pro 흐름으로 진입할 준비가 되었습니다." : "Billing is active and the Pro flow is ready.")
+        : t.pCopy;
+      avatar.textContent = name.charAt(0).toUpperCase();
+      const photo = auth?.customPhotoURL || auth?.photoURL || "";
+      avatar.style.backgroundImage = photo ? `url(${photo})` : "";
+      avatar.classList.toggle("with-photo", Boolean(photo));
+    }
+
+    function applyPageLang() {
+      const lang = window.DrumFlowI18n.getLang();
+      const t = textMap[lang] || textMap.en;
+      document.getElementById("heroEyebrow").textContent = t.eyebrow;
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroLead").textContent = t.lead;
+      document.getElementById("heroBtn").textContent = t.openStudio;
+      document.getElementById("heroPricingBtn").textContent = t.pricing;
+      document.getElementById("heroProfileLabel").textContent = t.pLabel;
+      document.getElementById("heroMetricOneLabel").textContent = t.pWorkflow;
+      document.getElementById("heroMetricTwoLabel").textContent = t.pPlan;
+      document.getElementById("modulesTitle").textContent = t.modulesTitle;
+      document.getElementById("modulesSub").textContent = t.modulesSub;
+      document.getElementById("featureTagOne").textContent = t.f1t;
+      document.getElementById("featureTitleOne").textContent = t.f1;
+      document.getElementById("featureCopyOne").textContent = t.f1d;
+      document.getElementById("featureTagTwo").textContent = t.f2t;
+      document.getElementById("featureTitleTwo").textContent = t.f2;
+      document.getElementById("featureCopyTwo").textContent = t.f2d;
+      document.getElementById("featureTagThree").textContent = t.f3t;
+      document.getElementById("featureTitleThree").textContent = t.f3;
+      document.getElementById("featureCopyThree").textContent = t.f3d;
+      document.getElementById("pageFooter").textContent = t.footer;
+      updateHeroProfile();
+    }
+    applyPageLang();
+    window.addEventListener("languagechange", applyPageLang);
+    window.addEventListener("drumflow-auth-changed", updateHeroProfile);
+  </script>
+</body>
+</html>
